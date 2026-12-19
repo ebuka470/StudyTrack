@@ -1,19 +1,28 @@
 {
   "name": "StudyTrack — NECO + JAMB",
   "short_name": "StudyTrack",
-  "description": "Offline-first NECO and JAMB study tracker",
+  "description": "Your offline-first NECO and JAMB study companion.",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#f5f7f4",
-  "theme_color": "#10251e",
+  "theme_color": "#0755c9",
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
