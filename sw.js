@@ -1,7 +1,6 @@
-const CACHE_NAME = "studytrack-v2";
+const CACHE_NAME = "studytrack-v3";
 const APP_CACHE_PREFIX = "studytrack-";
-
-const ASSETS_TO_CACHE = [
+const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -11,7 +10,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      .then((cache) => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
 });
@@ -21,9 +20,7 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((names) => Promise.all(
         names
-          .filter((name) =>
-            name.startsWith(APP_CACHE_PREFIX) && name !== CACHE_NAME
-          )
+          .filter((name) => name.startsWith(APP_CACHE_PREFIX) && name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -32,38 +29,32 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET") return;
-
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
 
-  // Prefer the latest deployed page, but keep an offline fallback.
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME)
-              .then((cache) => cache.put("./index.html", copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
           }
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html")))
     );
     return;
   }
 
-  // Static same-origin files are served cache-first.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-
       return fetch(request).then((response) => {
-        if (response && response.ok) {
+        if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => cache.put(request, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
       });
