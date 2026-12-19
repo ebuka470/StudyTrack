@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0755c9">
   <meta name="description" content="An offline-first NECO and JAMB study tracker.">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./logo.png" type="image/svg+xml">
+  <link rel="icon" href="./logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./logo.png">
   <title>StudyTrack — NECO + JAMB</title>
   <style>
@@ -16,12 +16,120 @@
 @media(max-width:380px){.subject-grid{grid-template-columns:1fr 1fr}.subject-card{padding:11px}.subject-icon{width:30px;height:30px}.hero-art{display:none}.hero-card{min-height:0}.hero-number strong{font-size:33px}.crumb{font-size:10px}.crumb i{margin:0 6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+
+/* StudyTrack visual system — focused, calm and action-oriented */
+:root{
+  --ink:#14233b;--muted:#68758a;--blue:#0755c9;--blue-dark:#073b8f;
+  --green:#20b987;--green2:#e2f8ef;--paper:#f4f7fc;--white:#fff;
+  --line:#e4eaf3;--orange:#e8ad48;--red:#c65353;
+  --shadow:0 14px 40px rgba(19,43,83,.07);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--paper)
+}
+body{background:var(--paper);letter-spacing:-.01em}
+.sidebar{background:#092b62;padding:27px 16px}
+.brand{padding-bottom:34px}
+.brand-mark{background:linear-gradient(145deg,#3edca1,#c8f8e5);color:#073b8f;border-radius:13px;box-shadow:0 7px 18px #001b4838}
+.brand small{color:#a9c5e9;letter-spacing:.8px;font-size:9px}
+.nav-item{color:#b5c9e7;border-radius:11px}
+.nav-item:hover,.nav-item.active{background:#164b91;color:#fff}
+.offline-card{border-color:#28558e;background:#0c356f}
+.offline-card small{color:#b2c9e8}
+.main{background:var(--paper)}
+.topbar{background:#f9fbffed;border-bottom-color:var(--line);padding:0 38px}
+.crumb{color:#8996aa}
+.crumb b{color:var(--ink)}
+.avatar{background:#e2f8ef;color:#087c59;border-radius:50%}
+.content{padding-top:35px}
+h1{color:#132644;letter-spacing:-1.65px;font-weight:800}
+h1 em{color:var(--blue)}
+h2{color:#172b49;letter-spacing:-.7px}
+h3{color:#1a2d49}
+.eyebrow{color:#71819b;letter-spacing:1.45px;font-size:9px}
+.muted{color:#718097}
+.hero-card{background:linear-gradient(112deg,#073b8f 0%,#0755c9 58%,#087baf 100%);border-radius:22px;padding:30px 34px;min-height:196px;box-shadow:0 18px 42px #0755c925}
+.hero-card:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:95px;top:-190px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+.hero-card .eyebrow{color:#b8d6ff}
+.hero-number strong{font-size:48px;letter-spacing:-2.5px}
+.progress-track{background:#ffffff30;height:8px;border-radius:20px}
+.progress-track span{background:#3edca1}
+.hero-foot{color:#d3e4ff}
+.orbit{border-color:#bde4ff55}
+.book-shape{background:#dff9ee;color:#0755c9;border-radius:20px;box-shadow:0 12px 35px #001b4b55}
+.section-heading{margin-top:30px}
+.subject-grid{gap:13px}
+.subject-card,.panel,.stat-box{border-color:var(--line);border-radius:16px;box-shadow:0 4px 16px #102c5907}
+.subject-card{padding:17px}
+.subject-card:hover{border-color:#b8d0f3;box-shadow:0 12px 26px #0a428b10}
+.subject-card strong{color:var(--blue);font-size:20px}
+.subject-icon{border-radius:12px}
+.mini-track{background:#edf1f7}
+.mini-track span{background:linear-gradient(90deg,var(--blue),var(--green))}
+.panel{padding:22px}
+.mini-icon{background:#eaf2ff;color:var(--blue);border-radius:10px}
+.compact-row{border-color:#edf1f7}
+.compact-row button{background:#eaf2ff;color:var(--blue);border-radius:8px}
+.week-ring{background:conic-gradient(var(--blue) var(--progress,0%),#e9eef6 0)}
+.week-ring:before{background:#fff}
+.primary-btn{background:var(--blue);border-radius:10px;box-shadow:0 6px 15px #0755c925}
+.primary-btn:hover{background:#0648ad}
+.secondary-btn{background:#eaf2ff;color:#0755c9;border-color:#dce8fb}
+.text-btn{color:var(--blue)}
+.page-intro{margin-bottom:24px}
+.filter-bar select,.panel-head select,.searchbox{border-color:var(--line);border-radius:10px}
+.searchbox:focus-within{border-color:#8ab3ed;box-shadow:0 0 0 3px #0755c910}
+.subject-rail{border-color:var(--line);border-radius:14px}
+.rail-item.active,.rail-item:hover{background:#eaf2ff;color:var(--blue)}
+.topic-card{border-color:var(--line);border-radius:13px}
+.topic-card:hover{border-color:#a9c9f5}
+.topic-check.done{background:var(--green);border-color:var(--green)}
+.tag.neco{background:#eaf2ff;color:#245da9}
+.tag.jamb{background:#e2f8ef;color:#087c59}
+.tag.weak{background:#fff3df;color:#9a681f}
+.review-highlight{background:linear-gradient(110deg,#eaf2ff,#e5f8f0);border-color:#dce9f7;border-radius:16px}
+.setting-row{border-color:#edf1f7}
+.danger-panel{border-color:#f0dfdf}
+.bottom-nav{background:#fbfcffed;border-color:var(--line)}
+.bottom-nav button.active{background:#eaf2ff;color:var(--blue)}
+.toast{background:#102d5e}
+dialog{border-radius:18px}
+dialog::backdrop{background:#071c3e88}
+dialog input:focus,dialog select:focus,dialog textarea:focus{border-color:#8ab3ed;box-shadow:0 0 0 3px #0755c910}
+.checkline input{accent-color:var(--blue)}
+/* The five-step loop is the product's organising idea, not a decorative banner. */
+.journey-panel{margin:22px 0 28px;padding:23px 24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #102c5907}
+.journey-intro{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.journey-intro .eyebrow{width:100%;margin-bottom:-5px}
+.journey-intro h2{font-size:18px}
+.journey-intro p{font-size:11px;color:var(--muted);margin:0}
+.journey-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.journey-step{min-width:0;text-align:left;border:1px solid #e7edf6;background:#f8faff;border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;gap:5px;transition:.18s}
+.journey-step:hover{background:#edf5ff;border-color:#a9c8f4;transform:translateY(-2px)}
+.step-number{font-size:9px;letter-spacing:1px;font-weight:800;color:var(--blue)}
+.journey-step b{font-size:13px;color:#172b49}
+.journey-step small{font-size:10px;line-height:1.4;color:#77859a}
+@media(max-width:760px){
+ .topbar{padding:0 15px}
+ .content{padding-top:23px}
+ .hero-card{border-radius:17px;padding:22px 20px}
+ .hero-number strong{font-size:39px}
+ .journey-panel{padding:18px 15px;margin:18px 0 24px}
+ .journey-intro{display:block}
+ .journey-intro h2{font-size:17px;margin-bottom:6px}
+ .journey-intro p{line-height:1.5}
+ .journey-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .journey-step{padding:12px 11px}
+ .journey-step:last-child{grid-column:1/-1}
+}
+@media(max-width:380px){.journey-steps{grid-template-columns:1fr 1fr}.journey-step:last-child{grid-column:1/-1}}
+
   </style>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="StudyTrack home"><span class="brand-mark">S</span><span><b>StudyTrack</b><small>NECO + JAMB</small></span></a>
+      <a class="brand" href="#" aria-label="StudyTrack home"><span class="brand-mark">S</span><span><b>StudyTrack</b><small>YOUR EXAM COMPANION</small></span></a>
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
         <button class="nav-item" data-view="syllabus"><span>▤</span> Syllabus tracker</button>
@@ -42,21 +150,21 @@
       </header>
       <div class="content" id="appContent">
         <section class="view active" id="view-home">
-          <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1>Small steps. <em>Real progress.</em></h1><p class="muted">Your NECO and JAMB preparation, organised in one place.</p></div><div class="date-chip" id="dateChip"></div></div>
+          <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1>Prepare with purpose. <em>Progress with proof.</em></h1><p class="muted">A clearer way to plan, study, practise and improve for NECO and JAMB.</p></div><div class="date-chip" id="dateChip"></div></div>
           <div class="hero-card">
-            <div><p class="eyebrow light">OVERALL COMPLETION</p><div class="hero-number"><strong id="overallPct">0%</strong><span>of tracked topics completed</span></div><div class="progress-track"><span id="overallBar"></span></div><p class="hero-foot" id="overallFoot">Start with one topic today.</p></div>
+            <div><p class="eyebrow light">YOUR PREPARATION AT A GLANCE</p><div class="hero-number"><strong id="overallPct">0%</strong><span>of your tracked syllabus completed</span></div><div class="progress-track"><span id="overallBar"></span></div><p class="hero-foot" id="overallFoot">Start with one topic today.</p></div>
             <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="book-shape">✦</div><span class="spark s1">✧</span><span class="spark s2">✦</span></div>
           </div>
-          <div class="section-heading"><div><p class="eyebrow">YOUR EXAMS</p><h2>Subject progress</h2></div><button class="text-btn" data-goto="syllabus">View all subjects <span>→</span></button></div>
+          <div class="journey-panel"><div class="journey-intro"><p class="eyebrow">THE STUDYTRACK METHOD</p><h2>Five steps. One stronger preparation.</h2><p>Each step builds on the last. Keep your work connected instead of studying at random.</p></div><div class="journey-steps"><button class="journey-step" data-goto="planner"><span class="step-number">01</span><b>Plan</b><small>Set a focused study session</small></button><button class="journey-step" data-goto="syllabus"><span class="step-number">02</span><b>Learn</b><small>Work through your syllabus</small></button><button class="journey-step" data-goto="syllabus"><span class="step-number">03</span><b>Practise</b><small>Track questions and accuracy</small></button><button class="journey-step" data-goto="planner"><span class="step-number">04</span><b>Review</b><small>Return to topics at the right time</small></button><button class="journey-step" data-goto="mistakes"><span class="step-number">05</span><b>Improve</b><small>Learn from every mistake</small></button></div></div>\n          <div class="section-heading"><div><p class="eyebrow">YOUR EXAMS</p><h2>Subject progress</h2></div><button class="text-btn" data-goto="syllabus">View all subjects <span>→</span></button></div>
           <div class="subject-grid" id="subjectCards"></div>
           <div class="two-col">
-            <section class="panel"><div class="panel-head"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Continue studying</h3></div><span class="mini-icon">↗</span></div><div id="continueList" class="compact-list"></div></section>
-            <section class="panel"><div class="panel-head"><div><p class="eyebrow">THIS WEEK</p><h3>Study rhythm</h3></div><button class="text-btn" data-goto="weekly">Review <span>→</span></button></div><div id="weekSummary" class="week-summary"></div></section>
+            <section class="panel"><div class="panel-head"><div><p class="eyebrow">KEEP THE MOMENTUM</p><h3>Pick up where you left off</h3></div><span class="mini-icon">↗</span></div><div id="continueList" class="compact-list"></div></section>
+            <section class="panel"><div class="panel-head"><div><p class="eyebrow">LOOK BACK TO MOVE FORWARD</p><h3>Your weekly rhythm</h3></div><button class="text-btn" data-goto="weekly">Review <span>→</span></button></div><div id="weekSummary" class="week-summary"></div></section>
           </div>
         </section>
 
         <section class="view" id="view-syllabus">
-          <div class="page-intro"><div><p class="eyebrow">YOUR COMPLETE SYLLABUS</p><h1>Study tracker</h1><p class="muted">Track reading, question practice, revision and confidence topic by topic.</p></div><button class="primary-btn" id="addTopicBtn">＋ Add custom topic</button></div>
+          <div class="page-intro"><div><p class="eyebrow">STEP 02 · LEARN AND PRACTISE</p><h1>Your syllabus, made actionable.</h1><p class="muted">Move beyond reading: record practice, revision, confidence and the topics that need another look.</p></div><button class="primary-btn" id="addTopicBtn">＋ Add custom topic</button></div>
           <div class="filter-bar">
             <label class="searchbox">⌕ <input id="searchInput" type="search" placeholder="Search subjects, topics..."></label>
             <select id="examFilter" aria-label="Filter by exam"><option value="all">All exams</option><option value="NECO">NECO</option><option value="JAMB">JAMB</option></select>
@@ -67,7 +175,7 @@
         </section>
 
         <section class="view" id="view-planner">
-          <div class="page-intro"><div><p class="eyebrow">PLAN · STUDY · REVIEW</p><h1>Study planner</h1><p class="muted">Record focused sessions and keep weak topics on a sensible revision cycle.</p></div></div>
+          <div class="page-intro"><div><p class="eyebrow">STEP 01 + 04 · PLAN AND REVIEW</p><h1>Make every session count.</h1><p class="muted">Plan focused work, keep a record of your effort and return to topics when they are due.</p></div></div>
           <div class="stats-row" id="plannerStats"></div>
           <div class="two-col">
             <section class="panel"><div class="panel-head"><div><p class="eyebrow">LOG A STUDY SESSION</p><h3>What did you work on?</h3></div></div>
@@ -84,13 +192,13 @@
         </section>
 
         <section class="view" id="view-mistakes">
-          <div class="page-intro"><div><p class="eyebrow">LEARN FROM EVERY QUESTION</p><h1>Mistake log</h1><p class="muted">Record what went wrong, understand why, and revisit it later.</p></div><button class="primary-btn" id="addMistakeBtn">＋ Log a mistake</button></div>
+          <div class="page-intro"><div><p class="eyebrow">STEP 05 · IMPROVE</p><h1>Turn mistakes into progress.</h1><p class="muted">Capture what confused you, write down the correct idea and track what you have resolved.</p></div><button class="primary-btn" id="addMistakeBtn">＋ Log a mistake</button></div>
           <div class="stats-row" id="mistakeStats"></div>
           <div class="panel"><div class="panel-head"><div><h3>Recent mistakes</h3><p class="muted small">Your personal list of concepts to strengthen.</p></div><select id="mistakeFilter"><option value="all">All entries</option><option value="open">To revisit</option><option value="resolved">Resolved</option></select></div><div id="mistakeList" class="mistake-list"></div></div>
         </section>
 
         <section class="view" id="view-weekly">
-          <div class="page-intro"><div><p class="eyebrow">REFLECT AND RESET</p><h1>Weekly review</h1><p class="muted">Notice what moved forward and decide what deserves attention next.</p></div><button class="primary-btn" id="newReviewBtn">＋ New review</button></div>
+          <div class="page-intro"><div><p class="eyebrow">YOUR WEEKLY CHECKPOINT</p><h1>See what is working.</h1><p class="muted">Review what you covered, identify what needs attention and set your next priority.</p></div><button class="primary-btn" id="newReviewBtn">＋ New review</button></div>
           <div class="review-highlight" id="weeklyHighlight"></div>
           <div class="panel"><div class="panel-head"><div><h3>Review history</h3><p class="muted small">A record of your weekly check-ins.</p></div></div><div id="reviewList"></div></div>
         </section>
@@ -141,7 +249,7 @@ function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");cl
 function progress(t){return t.read&&t.practice&&t.revision?100:(Number(t.read)+Number(t.practice)+Number(t.revision))/3*100}
 function topicStatus(t){if(t.read&&t.practice&&t.revision)return"done";if(t.read||t.practice||t.revision)return"in-progress";return"not-started"}
 function pct(list){return list.length?Math.round(list.filter(t=>topicStatus(t)==="done").length/list.length*100):0}
-function setView(name){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));$$("#[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#pageName").textContent=({home:"Overview",syllabus:"Syllabus tracker",planner:"Study planner",mistakes:"Mistake log",weekly:"Weekly review",settings:"Settings"})[name];$(".sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(name==="syllabus")renderTopics();if(name==="planner")renderPlanner();if(name==="mistakes")renderMistakes();if(name==="weekly")renderReviews()}
+function setView(name){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));$("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#pageName").textContent=({home:"Overview",syllabus:"Syllabus tracker",planner:"Study planner",mistakes:"Mistake log",weekly:"Weekly review",settings:"Settings"})[name];$(".sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(name==="syllabus")renderTopics();if(name==="planner")renderPlanner();if(name==="mistakes")renderMistakes();if(name==="weekly")renderReviews()}
 function renderHome(){let done=state.topics.filter(t=>topicStatus(t)==="done").length, overall=pct(state.topics);$("#overallPct").textContent=overall+"%";$("#overallBar").style.width=overall+"%";$("#overallFoot").textContent=done+" of "+state.topics.length+" topics fully completed.";$("#dateChip").textContent=new Intl.DateTimeFormat("en-NG",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(new Date());$("#subjectCards").innerHTML=subjects.map(([name,code,icon],i)=>{let list=state.topics.filter(t=>t.subject===name),p=pct(list);return `<article class="subject-card" data-subject="${name}"><div class="subject-top"><span class="subject-icon" style="--tint:${["#e5f1e8","#e8eff9","#f1eee3","#eaf1f6"][i%4]}">${icon}</span><strong>${p}%</strong></div><h3>${name}</h3><span class="subject-meta">${list.filter(t=>topicStatus(t)==="done").length} / ${list.length} topics completed</span><div class="mini-track"><span style="width:${p}%"></span></div></article>`}).join("");$("#subjectCards").querySelectorAll(".subject-card").forEach(c=>c.onclick=()=>{setView("syllabus");$("#subjectFilter").value=c.dataset.subject;renderTopics()});let pending=state.topics.filter(t=>topicStatus(t)!=="done").slice(0,4);$("#continueList").innerHTML=pending.length?pending.map(t=>`<div class="compact-row"><div><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${topicStatus(t)==="in-progress"?"In progress":"Not started"}</small></div><button data-edit="${t.id}">Continue</button></div>`).join(""):'<div class="no-data">Everything here is complete. Nice work.</div>';$("#continueList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openTopic(b.dataset.edit));let thisWeek=state.reviews[0];$("#weekSummary").innerHTML=`<div class="week-ring" style="--progress:${Math.min(100,overall)}%"><b>${overall}%</b></div><p>${thisWeek?`Last review: ${fmtDate(thisWeek.date)}<br>${esc(thisWeek.priority||"Keep your rhythm going.")}`:"No weekly review yet.<br>Record a short reflection at the end of the week."}</p>`}
 function populateSelects(){let opts=subjects.map(([n])=>`<option>${n}</option>`).join("");$("#subjectFilter").innerHTML='<option value="all">All subjects</option>'+opts;$("#topicSubject").innerHTML=opts;$("#mistakeSubject").innerHTML=opts}
 let selectedSubject="all";
